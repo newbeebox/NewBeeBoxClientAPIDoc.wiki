@@ -1,1 +1,0 @@
-[返回首页](https://github.com/cthackers/adm-zip/wiki/ADM-ZIP-Introduction)
