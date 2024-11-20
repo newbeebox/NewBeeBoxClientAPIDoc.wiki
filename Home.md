@@ -8,4 +8,4 @@
 <br>
 [4.查询订阅](https://github.com/newbeebox/NewBeeBoxClientAPIDoc/wiki/2.%E6%9F%A5%E8%AF%A2%E8%AE%A2%E9%98%85)
 <br>
-[附:公共参数和签名](https://github.com/newbeebox/NewBeeBoxClientAPIDoc/wiki/5.%E5%85%AC%E5%85%B1%E5%8F%82%E6%95%B0%E5%92%8C%E7%AD%BE%E5%90%8D)
+[附:公共参数和签名](https://github.com/newbeebox/NewBeeBoxClientAPIDoc/wiki/%E9%99%84.%E5%85%AC%E5%85%B1%E5%8F%82%E6%95%B0%E5%92%8C%E7%AD%BE%E5%90%8D)
