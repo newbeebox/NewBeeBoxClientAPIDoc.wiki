@@ -94,7 +94,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 ### 接口信息
 请求方向: `应用服务器 -> 资源服务器` \
 请求方法: `POST` \
-请求地址: `https://open.newbeebox.com/api/authorize/token`\
+请求地址: `https://open.newbeebox.com/api/user/get_user_info`\
 参数类型: `JSON`\
 查询参数:
 - `openid`: 上一步中获取到的新手盒子用户ID
