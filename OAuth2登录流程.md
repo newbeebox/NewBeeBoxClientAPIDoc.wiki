@@ -89,7 +89,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 }
 ```
 
-## 第三步: 通过Access Token获取用户信息
+## 第三步: 通过Access Token获取用户基础信息
 
 ### 接口信息
 请求方向: `应用服务器 -> 资源服务器` \
@@ -100,3 +100,38 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 - `openid`: 上一步中获取到的新手盒子用户ID
 - `app_id`: 申请新手盒子应用时分配的APPID
 - `access_token`: 上一步获取到的令牌
+
+### 参数说明
+
+| 参数名   | 是否必须   | 描述         | 
+|----------|--------|--------------|
+| openid  | 是 | 上一步中获取到的新手盒子用户ID |
+| app_id  | 是 | 申请新手盒子应用时分配的APPID | 
+| access_token  | 是 | 上一步中获取到的令牌 |
+
+### 返回结果
+| 参数名   | 类型   | 描述         | 
+|----------|--------|--------------|
+| code  | number | 请求状态码 `1` 是正常返回 |
+| message  | string | 返回信息 | 
+| data  | object | 返回的数据 | 
+| data.openid  | string | 新手盒子用户ID(平台唯一) | 
+| data.reg_time  | string | 用户注册时间 |
+| data.nickname  | string | 用户昵称 | 
+| data.avatar  | string | 用户头像 | 
+| time  | number | 请求耗时 | 
+
+### 返回示例
+```json
+{
+    "code": 1,
+    "message": "SUCCESS",
+    "data": {
+        "avatar": "https://cdn2.newbeebox.com/user_avatar/7/caf8581d0bb085d9f9bf194ce6c0e693png?x-oss-process=image/resize,m_fill,h_100,w_100/format,webp",
+        "reg_time": "2023-11-13 15:43:38",
+        "openid": "nb67c9228a8344d5eeb0",
+        "nickname": "Kyuu"
+    },
+    "time": 37
+}
+```
