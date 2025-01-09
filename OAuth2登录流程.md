@@ -1,7 +1,13 @@
 # 第三方服务登录流程(OAuth2)
+## 角色说明
+- 用户端: 用户授权时使用的客户端
+- 应用服务器: 第三方应用服务器
+- 授权服务器: 提供OAuth2授权服务的服务器
+- 资源服务器: 提供资源服务的服务器
+
 ## 第一步: 获取Authorization Code
 ### 接口地址
-请求方向: `客户端 -> 授权服务器` \
+请求方向: `用户端 -> 授权服务器` \
 请求方法: `GET` \
 请求地址: `https://open.newbeebox.com/oauth2/authorize`\
 参数类型: `QueryString`\
@@ -22,7 +28,7 @@ https://open.newbeebox.com/oauth2/authorize?response_type=code&app_id=nb00001&re
 提示:
 > 调用该接口时需保证新手盒子客户端开启并处于登录状态
 
-## 参数说明
+### 参数说明
 
 | 参数名   | 是否必须   | 描述         | 
 |----------|--------|--------------|
@@ -40,8 +46,8 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 ```
 ## 第二步: 通过Authorization Code获取Access Token
 
-### 接口地址
-请求方向: `第三方服务器 -> 授权服务器` \
+### 接口信息
+请求方向: `应用服务器 -> 授权服务器` \
 请求方法: `POST` \
 请求地址: `https://open.newbeebox.com/api/authorize/token`\
 参数类型: `JSON`\
@@ -51,7 +57,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 - `app_secret`: 申请新手盒子应用时分配的APP秘钥
 - `code`: 上一步获取的Authorization Code
 
-## 参数说明
+### 参数说明
 
 | 参数名   | 是否必须   | 描述         | 
 |----------|--------|--------------|
@@ -60,7 +66,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 | app_secret  | 是 | 申请新手盒子应用时分配的APP秘钥 |
  | code  | 是 | 上一步返回的authorization code。如果用户成功登录并授权，则会跳转到指定的回调地址，并在URL中带上。 位于回调URL中的查询参数为`code`| 
 
- ## 返回结果
+### 返回结果
 | 参数名   | 类型   | 描述         | 
 |----------|--------|--------------|
 | code  | number | 请求状态码 `1` 是正常返回 |
@@ -70,7 +76,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 | data.expire_in  | number | Access Token的有效期，单位是秒。默认是180天 | 
 | time  | number | 请求耗时 | 
 
-## 返回示例
+### 返回示例
 ```json
 {
     "code": 1,
@@ -82,3 +88,15 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
     "time": 31
 }
 ```
+
+## 第三步: 通过Access Token获取用户信息
+
+### 接口信息
+请求方向: `应用服务器 -> 资源服务器` \
+请求方法: `POST` \
+请求地址: `https://open.newbeebox.com/api/authorize/token`\
+参数类型: `JSON`\
+查询参数:
+- `openid`: 上一步中获取到的新手盒子用户ID
+- `app_id`: 申请新手盒子应用时分配的APPID
+- `access_token`: 上一步获取到的令牌
