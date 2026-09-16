@@ -74,6 +74,7 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
 | data.openid  | string | 获取授权用户信息时使用的新手盒子用户ID(平台唯一) | 
 | data.access_token  | string | 获取此次授权用户信息时需要使用的Access Token |
 | data.expire_in  | number | Access Token的有效期，单位是秒。默认是180天 | 
+| data.scopes  | array | 应用已开通的[授权范围](开放平台资源列表)标识，决定可以调用哪些资源接口 | 
 | time  | number | 请求耗时 | 
 
 ### 返回示例
@@ -83,7 +84,8 @@ https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&sta
     "data": {
         "openid": "nb67c9228a8344d5eeb0",
         "access_token": "Z5ccsoss2KSRZ7j78N29vfo2kPOyB2Ok8cKpy8Jt0nSWRAHSlG7QYrE8mjSFCnU",
-        "expire_in": 15552000
+        "expire_in": 15552000,
+        "scopes": ["user.base", "app.subscribe"]
     },
     "time": 31
 }
