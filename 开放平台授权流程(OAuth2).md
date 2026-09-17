@@ -44,6 +44,9 @@ https://open.newbeebox.com/oauth2/authorize?response_type=code&app_id=nb00001&re
 ```text
 https://www.wclbox.com/oauth2/callback?code=48c73751305a10275b1d5f8dcb2536f2&state=newbeebox
 ```
+
+2. Authorization Code 在用户授权后 10 分钟内有效，且只能换取一次 Access Token，请在收到回调后立即执行第二步。
+
 ## 第二步: 通过Authorization Code获取Access Token
 
 ### 接口信息
