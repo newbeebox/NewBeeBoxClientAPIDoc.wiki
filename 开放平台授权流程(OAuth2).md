@@ -34,7 +34,7 @@ https://open.newbeebox.com/oauth2/authorize?response_type=code&app_id=nb00001&re
 |----------|--------|--------------|
 | response_type  | 是 | 授权类型，此值固定为`code`。 |
 | app_id  | 是 | 申请新手盒子应用时分配的APPID | 
-| redirect_uri  | 是 | 成功授权后的回调地址，必须是注册应用时填写的主域名下的地址，注意需要将url进行URLEncode。 |
+| redirect_uri  | 是 | 成功授权后的回调地址，必须是注册应用时填写的主域名下的地址。该地址是查询参数的值，按查询参数规则编码一次即可(见上方示例)，不要先手工编码一次再交给拼接工具编第二次。 |
  | state  | 是 | client端的状态值。用于第三方应用防止CSRF攻击，成功授权后回调时会原样带回。请务必严格按照流程检查用户与state参数状态的绑定。 | 
  | redirect_delay  | 否 | 调试用参数,影响用户授权成功后的跳转延迟,单位毫秒。 最大值 300000(5分钟) |
 
